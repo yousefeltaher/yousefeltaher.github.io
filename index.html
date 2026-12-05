@@ -120,6 +120,18 @@ footer b{color:var(--gold);font-family:'Kufi';font-weight:900}
   .band .inner{padding:64px 18px}
   section h2{font-size:2rem}
 }
+
+.book{max-width:620px;margin:36px auto 0;background:#fff;border:1px solid #e7e0d2;border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px -24px rgba(16,42,67,.18);text-align:right}
+.book label{display:block;font-weight:800;font-size:.95rem;color:#0d2b45;margin-bottom:16px}
+.book input,.book select{width:100%;box-sizing:border-box;margin-top:8px;padding:13px 15px;border:1.5px solid #ddd5c4;border-radius:13px;font:inherit;font-weight:600;color:#123;background:#fdfcf9;transition:border-color .2s,box-shadow .2s}
+.book input:focus,.book select:focus{outline:none;border-color:#17c3a5;box-shadow:0 0 0 4px rgba(23,195,165,.16)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.book .btn{width:100%;border:0;cursor:pointer;font:inherit;margin-top:8px;font-size:1.05rem}
+.wafloat{position:fixed;bottom:22px;left:22px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#fff;box-shadow:0 12px 30px -8px rgba(37,211,102,.55);z-index:90;transition:transform .25s}
+.wafloat:hover{transform:scale(1.09)}
+.wafloat::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.65}100%{transform:scale(1.65);opacity:0}}
+@media(max-width:640px){.frow{grid-template-columns:1fr}.book{padding:26px 20px}}
 </style>
 </head>
 <body>
@@ -131,7 +143,7 @@ footer b{color:var(--gold);font-family:'Kufi';font-weight:900}
       <li><a href="#books">الكتب</a></li>
       <li><a href="#games">الألعاب</a></li>
       <li><a href="#tools">أدوات المذاكرة</a></li>
-      <li><a class="cta" href="#contact">احجز حصة</a></li>
+      <li><a class="cta" href="#booking">احجز حصة</a></li>
     </ul>
   </nav>
 </header>
@@ -145,7 +157,7 @@ footer b{color:var(--gold);font-family:'Kufi';font-weight:900}
     <p class="lead rv on">كل مواد التعليم في مكان واحد: الكتب، الألعاب التفاعلية، كروت المراجعة، وأوراق العمل — جاهزة لطلابي ولكل من ينتفع بها.</p>
     <div class="btns rv on">
       <a class="btn gold" href="#books">تصفح المواد</a>
-      <a class="btn ghost" href="https://wa.me/201100389878">احجز حصة تجريبية</a>
+      <a class="btn ghost" href="#booking">احجز حصة تجريبية</a>
     </div>
   </div>
   <div class="scroll-hint">↓ اسحب لأسفل</div>
@@ -227,6 +239,24 @@ footer b{color:var(--gold);font-family:'Kufi';font-weight:900}
   </div>
 </section>
 
+<section id="booking">
+  <div class="kick rv">ابدأ الآن</div>
+  <h2 class="rv">احجز <span class="g">حصتك التجريبية</span> المجانية</h2>
+  <p class="sub rv">املأ البيانات وسيصلك ردّي على واتساب مباشرة — أرد بنفسي في أقرب وقت بإذن الله.</p>
+  <form class="book rv" id="bookForm">
+    <div class="frow">
+      <label>الاسم<input name="fname" required placeholder="اسم الطالب"></label>
+      <label>السن<input name="age" inputmode="numeric" placeholder="مثال: 8 سنوات"></label>
+    </div>
+    <div class="frow">
+      <label>الهدف<select name="goal"><option>تحفيظ قرآن</option><option>تجويد وقراءة</option><option>عربية لغير الناطقين</option><option>قاعدة نورانية</option></select></label>
+      <label>المستوى<select name="level"><option>مبتدئ</option><option>متوسط</option><option>متقدم</option></select></label>
+    </div>
+    <label>الموعد المفضل<input name="time" placeholder="مثال: السبت 4 عصرًا بتوقيت القاهرة"></label>
+    <button class="btn gold" type="submit">إرسال الطلب على واتساب</button>
+  </form>
+</section>
+
 <section class="contact" id="contact">
   <div class="card-c rv">
     <h2>احجز حصتك التجريبية</h2>
@@ -239,6 +269,8 @@ footer b{color:var(--gold);font-family:'Kufi';font-weight:900}
   </div>
 </section>
 
+<a class="wafloat" href="https://wa.me/201100389878?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AD%D8%B5%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9" target="_blank" rel="noopener" aria-label="تواصل واتساب"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3z"/></svg></a>
+
 <footer>إعداد <b>يوسف الطاهر</b> — جميع المواد مجانية لطلابي ولكل من ينتفع بها.</footer>
 
 <script>
@@ -247,6 +279,11 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 var hd=document.getElementById('hd');
 addEventListener('scroll',function(){hd.classList.toggle('sc',scrollY>40)},{passive:true});
 hd.classList.toggle('sc',scrollY>40);
+document.getElementById('bookForm').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target;
+  var msg='السلام عليكم، أنا '+f.fname.value+' وأريد حجز حصة تجريبية مجانية.\nالسن: '+(f.age.value||'-')+'\nالهدف: '+f.goal.value+'\nالمستوى: '+f.level.value+'\nالموعد المفضل: '+(f.time.value||'-');
+  window.open('https://wa.me/201100389878?text='+encodeURIComponent(msg),'_blank');
+});
 </script>
 </body>
 </html>
