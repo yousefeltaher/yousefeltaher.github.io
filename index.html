@@ -132,6 +132,22 @@ footer b{color:var(--gold);font-family:'Kufi';font-weight:900}
 .wafloat::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pulse 2.2s ease-out infinite}
 @keyframes pulse{0%{transform:scale(1);opacity:.65}100%{transform:scale(1.65);opacity:0}}
 @media(max-width:640px){.frow{grid-template-columns:1fr}.book{padding:26px 20px}}
+
+.about-grid{display:grid;grid-template-columns:290px 1fr;gap:46px;align-items:center;margin-top:38px}
+.photo{text-align:center}
+.ph{width:230px;height:230px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#164a75,#0d2b45);border:3px dashed rgba(240,180,41,.6);box-shadow:0 24px 50px -20px rgba(16,42,67,.4)}
+.ph span{font-family:'Kufi';font-weight:900;font-size:5rem;color:#f0b429}
+.phnote{margin-top:14px;font-size:.85rem;color:var(--mut);font-weight:700}
+.about-txt p{color:#4a463c;line-height:2.05;font-size:1.06rem;font-weight:600;margin:0 0 14px}
+.about-txt b{color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chips span{background:#fff;border:1px solid #e7e0d2;border-radius:999px;padding:9px 16px;font-size:.88rem;font-weight:800;color:var(--navy);box-shadow:0 6px 16px -8px rgba(16,42,67,.16)}
+.chips span em{font-style:normal;color:var(--teal-d)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.stats div{background:linear-gradient(160deg,#123a5c,#0d2b45);border-radius:18px;padding:26px 12px;text-align:center;box-shadow:0 18px 40px -18px rgba(13,43,69,.5)}
+.stats b{display:block;font-family:'Kufi';font-weight:900;font-size:2rem;color:#f0b429;margin-bottom:6px}
+.stats span{font-size:.88rem;color:#a8c6d8;font-weight:700}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -140,6 +156,7 @@ footer b{color:var(--gold);font-family:'Kufi';font-weight:900}
   <nav>
     <a class="logo" href="#"><span class="mark">ي</span><b>يوسف <i>الطاهر</i></b></a>
     <ul>
+      <li><a href="#about">عني</a></li>
       <li><a href="#books">الكتب</a></li>
       <li><a href="#games">الألعاب</a></li>
       <li><a href="#tools">أدوات المذاكرة</a></li>
@@ -162,6 +179,30 @@ footer b{color:var(--gold);font-family:'Kufi';font-weight:900}
   </div>
   <div class="scroll-hint">↓ اسحب لأسفل</div>
 </div>
+
+<section id="about">
+  <div class="kick rv">من أنا</div>
+  <h2 class="rv">معلم يعلّم <span class="g">المعلمين</span></h2>
+  <div class="about-grid">
+    <div class="photo rv"><div class="ph"><span>ي</span></div><div class="phnote">صورة الأستاذ يوسف — تُضاف قريبًا</div></div>
+    <div class="about-txt rv">
+      <p>الأستاذ <b>يوسف الطاهر</b> — معلم قرآن وتجويد وعربية لغير الناطقين، يدرّس أونلاين عبر Zoom وGoogle Meet لطلاب في أمريكا وأوروبا وآسيا، صغارًا وكبارًا.</p>
+      <p>مدرّب معلمين: أهّل نحو ٢٠٠ معلم ومعلمة لتعليم العربية لغير الناطقين في دورة «تعليم الأعاجم» مع متابعة عملية يومية لمدة شهرين، وقدّم ورشًا عملية عبر Zoom وGoogle Meet لمعلمي التعليم عن بُعد.</p>
+      <p>مؤلف ومصمم مواد تعليمية: سلسلة القاعدة والتجويد بالرسم العثماني، قصص جزء عمّ المصورة، وألعاب تفاعلية لكل درس — كلها مجانية على هذا الموقع.</p>
+      <div class="chips">
+        <span>معلم في <em>NoorPath Academy</em></span>
+        <span>مدرّب معلمين في <em>FUSTAT</em></span>
+        <span>مؤلف سلسلة القاعدة والتجويد</span>
+      </div>
+    </div>
+  </div>
+  <div class="stats rv">
+    <div><b>+٢٠</b><span>طالبًا أسبوعيًا</span></div>
+    <div><b>+٤٠</b><span>حصة أسبوعيًا</span></div>
+    <div><b>٢٠٠</b><span>معلم أهّلهم لتعليم الأعاجم</span></div>
+    <div><b>+٦</b><span>مواد تعليمية من إعداده</span></div>
+  </div>
+</section>
 
 <section id="books">
   <div class="kick rv">المكتبة</div>
