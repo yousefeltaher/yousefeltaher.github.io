@@ -162,8 +162,15 @@ footer b{color:var(--gold);font-family:'Kufi';font-weight:900}
 .stats span{font-size:.88rem;color:#a8c6d8;font-weight:700}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 
-.langbtn{background:none;border:1.5px solid rgba(188,212,207,.4);color:#fff;border-radius:999px;padding:7px 16px;font-family:'Kufi';font-weight:400;font-size:.85rem;cursor:pointer;transition:.2s}
-.langbtn:hover{border-color:var(--gold);color:var(--gold)}
+.langseg{display:inline-flex;border:1.5px solid rgba(188,212,207,.4);border-radius:999px;overflow:hidden}
+.langseg button{background:none;border:0;color:#fff;padding:7px 11px;font-family:'Kufi';font-weight:400;font-size:.8rem;cursor:pointer;transition:.2s;line-height:1}
+.langseg button:hover{color:var(--gold)}
+.langseg button.on{background:var(--gold);color:#0a1826;font-weight:700}
+.langseg button.on:hover{color:#0a1826}
+.bi-en{display:block;font-size:.66em;opacity:.7;font-weight:400;line-height:1.4;margin-top:3px;letter-spacing:0}
+h1 .bi-en,h2 .bi-en{font-size:.42em;margin-top:8px}
+.btn .bi-en,.cta .bi-en{display:inline;margin:0 0 0 6px;font-size:.75em}
+.bi-en .g{background:none;color:inherit}
 
 html[dir=ltr] .book{text-align:left}
 </style>
@@ -179,7 +186,7 @@ html[dir=ltr] .book{text-align:left}
       <li class="nl"><a href="#games" data-en="Games">الألعاب</a></li>
       <li class="nl"><a href="#tools" data-en="Study Tools">أدوات المذاكرة</a></li>
       <li class="nl"><a class="cta" href="#booking" data-en="Book a Class">احجز حصة</a></li>
-      <li><button class="langbtn" id="langBtn" type="button">EN</button></li>
+      <li><span class="langseg" role="group" aria-label="Language"><button id="langAr" type="button" data-mode="ar">عربي</button><button id="langEn" type="button" data-mode="en">EN</button><button id="langBi" type="button" data-mode="bi">ع+EN</button></span></li>
     </ul>
   </nav>
 </header>
@@ -339,23 +346,27 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 var hd=document.getElementById('hd');
 addEventListener('scroll',function(){hd.classList.toggle('sc',scrollY>40)},{passive:true});
 hd.classList.toggle('sc',scrollY>40);
-function setLang(toEn){
+function setMode(mode){
   document.querySelectorAll('[data-en]').forEach(function(el){
     if(!el.dataset.ar)el.dataset.ar=el.innerHTML;
-    el.innerHTML=toEn?el.dataset.en:el.dataset.ar;
+    if(mode==='en')el.innerHTML=el.dataset.en;
+    else if(mode==='bi')el.innerHTML=el.dataset.ar+'<span class="bi-en" dir="ltr">'+el.dataset.en+'</span>';
+    else el.innerHTML=el.dataset.ar;
   });
   document.querySelectorAll('[data-en-ph]').forEach(function(el){
     if(!el.dataset.arph)el.dataset.arph=el.placeholder;
-    el.placeholder=toEn?el.dataset.enPh:el.dataset.arph;
+    el.placeholder=mode==='en'?el.dataset.enPh:(mode==='bi'?el.dataset.arph+' / '+el.dataset.enPh:el.dataset.arph);
   });
-  document.documentElement.dir=toEn?'ltr':'rtl';
-  document.documentElement.lang=toEn?'en':'ar';
-  document.getElementById('langBtn').textContent=toEn?'ع':'EN';
-  document.title=toEn?"Yusuf Eltaher | Qur'an & Tajweed Teacher":'يوسف الطاهر | معلم قرآن وتجويد';
-  try{localStorage.setItem('site-lang',toEn?'en':'ar')}catch(err){}
+  document.documentElement.dir=mode==='en'?'ltr':'rtl';
+  document.documentElement.lang=mode==='en'?'en':'ar';
+  ['langAr','langEn','langBi'].forEach(function(id){var b=document.getElementById(id);b.classList.toggle('on',b.dataset.mode===mode)});
+  document.title=mode==='en'?"Yusuf Eltaher | Qur'an & Tajweed Teacher":'يوسف الطاهر | معلم قرآن وتجويد';
+  try{localStorage.setItem('site-lang',mode)}catch(err){}
 }
-document.getElementById('langBtn').addEventListener('click',function(){setLang(document.documentElement.lang==='ar')});
-try{if(localStorage.getItem('site-lang')==='en')setLang(true)}catch(err){}
+document.getElementById('langAr').addEventListener('click',function(){setMode('ar')});
+document.getElementById('langEn').addEventListener('click',function(){setMode('en')});
+document.getElementById('langBi').addEventListener('click',function(){setMode('bi')});
+try{var savedMode=localStorage.getItem('site-lang');if(savedMode==='en'||savedMode==='bi')setMode(savedMode);else setMode('ar')}catch(err){setMode('ar')}
 document.getElementById('bookForm').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;var en=document.documentElement.lang==='en';
   var msg=en
