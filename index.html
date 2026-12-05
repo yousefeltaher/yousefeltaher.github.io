@@ -241,6 +241,64 @@ nav ul a:not(.cta):hover::after{transform:scaleX(1)}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .hero-in .rv.on{animation:none}
 }
+/* THEME B+ — Midnight & Copper, developed */
+@font-face{font-family:'AmiriD';src:url(fonts/amiri-display-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--navy:#0a0f1e;--navy2:#121b32;--teal:#d29a6b;--teal-d:#b2764a;--gold:#e8b48a;--gold-d:#c98a5e;--cream:#f3f2ef;--ink:#131a29;--mut:#5d6470}
+/* hero: layered depth */
+.hero{background:
+ radial-gradient(900px 520px at 78% -8%,rgba(66,88,150,.55) 0%,transparent 55%),
+ radial-gradient(700px 480px at 6% 108%,rgba(178,118,74,.34) 0%,transparent 55%),
+ radial-gradient(560px 560px at 50% 42%,rgba(210,154,107,.1) 0%,transparent 60%),
+ linear-gradient(168deg,#151e38 0%,var(--navy) 58%,#05070f 100%)}
+.hero .stars{opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d29a6b' stroke-width='.8'%3E%3Cpath d='M60 8 L72 48 L112 60 L72 72 L60 112 L48 72 L8 60 L48 48 Z'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%237a8cc0' stroke-width='.5'%3E%3Cpath d='M0 .5 H60 M.5 0 V60'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 120px,60px 60px}
+.hero-in::before{content:'يوسف';position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);font-family:'AmiriD',serif;font-weight:700;font-size:22rem;color:rgba(210,154,107,.05);pointer-events:none;white-space:nowrap;line-height:1}
+.hero .glow{background:radial-gradient(circle,rgba(210,154,107,.18),transparent 65%);filter:blur(30px)}
+.hero .glow2{background:radial-gradient(circle,rgba(90,110,170,.2),transparent 65%);filter:blur(30px)}
+.hero .hp{border:3px solid rgba(232,180,138,.9);border-radius:38px;box-shadow:0 24px 60px -16px rgba(0,0,0,.7),0 0 0 8px rgba(210,154,107,.08),0 0 0 1px rgba(210,154,107,.25);animation:heroIn 1s .05s cubic-bezier(.2,.75,.25,1) backwards,avaFloat 7s ease-in-out 1.2s infinite}
+@keyframes avaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hero h1{font-size:5rem;letter-spacing:-1px;position:relative}
+.hero h1 .g{background:linear-gradient(92deg,#f4d3b0,#d29a6b 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{backdrop-filter:blur(8px);background:rgba(210,154,107,.1);border-color:rgba(210,154,107,.45);color:#f0c39b;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.chip .dot{background:#f0c39b;box-shadow:0 0 10px #d29a6b}
+.hero .role{color:#a8b6cf}
+.hero p.lead{color:#d2dbe9}
+.btn{border-radius:16px}
+.btn.gold{background:linear-gradient(135deg,#f0c39b,#c98a5e);color:#2b1608;box-shadow:0 10px 30px rgba(201,138,94,.35)}
+.btn.ghost{border-color:rgba(210,154,107,.5);background:rgba(210,154,107,.07);backdrop-filter:blur(6px)}
+.btn.ghost:hover{border-color:#d29a6b;background:rgba(210,154,107,.14)}
+nav ul a{color:#b9c2d4}
+nav .cta{background:linear-gradient(135deg,#f0c39b,#c98a5e);color:#0b1020!important;border-radius:12px}
+.logo .mark{border-radius:13px;background:linear-gradient(135deg,#f0c39b,#b2764a);color:#2b1608;box-shadow:0 4px 16px rgba(210,154,107,.45)}
+/* ornamented section headers */
+.kick{color:#b2764a;display:flex;align-items:center;gap:12px}
+.kick::after{content:'';flex:0 0 54px;height:1.5px;background:linear-gradient(90deg,#d29a6b,transparent)}
+section h2{position:relative;display:inline-block}
+section h2::after{content:'';position:absolute;bottom:-8px;right:0;width:64px;height:5px;border-radius:4px;background:linear-gradient(90deg,#e8b48a,#b2764a)}
+/* library: cover-style cards */
+.card{border-radius:22px;border:none;box-shadow:0 12px 34px rgba(11,16,32,.1);padding:24px}
+.card::before{display:none}
+.card .ic{width:100%;height:112px;border-radius:16px;margin-bottom:20px;position:relative;overflow:hidden;background:linear-gradient(150deg,#1b2543,#0e1425 70%);border:1px solid rgba(210,154,107,.25)}
+.card .ic::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d29a6b' stroke-width='1'%3E%3Cpath d='M60 8 L72 48 L112 60 L72 72 L60 112 L48 72 L8 60 L48 48 Z'/%3E%3C/g%3E%3C/svg%3E");background-size:64px 64px;opacity:.14}
+.card .ic svg{width:40px;height:40px;stroke:#f0c39b;filter:drop-shadow(0 4px 12px rgba(210,154,107,.4));position:relative}
+.card:hover .ic svg{transform:none}
+.card:hover{transform:translateY(-8px);box-shadow:0 26px 54px rgba(11,16,32,.16)}
+.card .tag{border-color:rgba(210,154,107,.4);color:#8a5a36;background:#faf3ec;top:36px;left:36px}
+.card h3{color:#121b32;font-size:1.5rem}
+.card a.lnk{color:#b2764a}
+.fchip{border-color:#ddd7cd;color:#8a5a36;border-radius:12px}
+.fchip.on{background:#121b32;color:#f0c39b;border-color:#121b32}
+.fsearch{border-color:#ddd7cd;border-radius:12px}
+/* about photo treatment */
+.photo .ph{position:relative}
+.photo .ph::before{content:'';position:absolute;inset:0;transform:translate(14px,14px);border:2px solid rgba(201,138,94,.55);border-radius:26px;z-index:0}
+.photo .ph img{position:relative;border-radius:22px}
+/* stats: glassy band */
+.stats div{background:linear-gradient(160deg,#1d2748,#0f1628);border:1px solid rgba(210,154,107,.22);box-shadow:0 22px 44px -18px rgba(6,10,22,.7)}
+.stats b{color:#f0c39b}
+.stats span{color:#a6b0c6}
+section .sub{color:#5d6470}
+footer{background:#05070f!important}
+
 </style>
 </head>
 <body>
@@ -279,7 +337,7 @@ nav ul a:not(.cta):hover::after{transform:scaleX(1)}
   <div class="kick rv" data-en="About Me">من أنا</div>
   <h2 class="rv" data-en='The Teacher Who <span class="g">Teaches Teachers</span>'>معلم يعلّم <span class="g">المعلمين</span></h2>
   <div class="about-grid">
-    <div class="photo rv"><div class="ph"><img src="yusuf-about-v2.jpg" srcset="yusuf-about-v2.jpg 800w, yusuf-about-v2@2x.jpg 1600w" sizes="230px" alt="الأستاذ يوسف الطاهر" loading="lazy" decoding="async"></div><div class="phnote" data-en="Teacher Yusuf Eltaher">الأستاذ يوسف الطاهر</div></div>
+    <div class="photo rv"><div class="ph"><img src="about-tie.jpg" srcset="about-tie.jpg 800w, about-tie@2x.jpg 1600w" sizes="230px" alt="الأستاذ يوسف الطاهر" loading="lazy" decoding="async"></div><div class="phnote" data-en="Teacher Yusuf Eltaher">الأستاذ يوسف الطاهر</div></div>
     <div class="about-txt rv">
       <p data-en="<b>Yusuf Eltaher</b> — Qur'an, Tajweed, Arabic and Islamic Studies teacher for non-native speakers, teaching online via Zoom and Google Meet to students in America, Europe and Asia, kids and adults.">الأستاذ <b>يوسف الطاهر</b> — معلم قرآن وتجويد وعربية وتربية إسلامية لغير الناطقين، يدرّس أونلاين عبر Zoom وGoogle Meet لطلاب في أمريكا وأوروبا وآسيا، صغارًا وكبارًا.</p>
       <p data-en="Teacher trainer: qualified around 200 male and female teachers to teach Arabic to non-native speakers in the Teaching Non-Arabs course, with two months of daily hands-on follow-up, and led practical Zoom and Google Meet workshops for online teachers.">مدرّب معلمين: أهّل نحو ٢٠٠ معلم ومعلمة لتعليم العربية لغير الناطقين في دورة «تعليم الأعاجم» مع متابعة عملية يومية لمدة شهرين، وقدّم ورشًا عملية عبر Zoom وGoogle Meet لمعلمي التعليم عن بُعد.</p>
@@ -299,41 +357,6 @@ nav ul a:not(.cta):hover::after{transform:scaleX(1)}
   </div>
 </section>
 
-<section id="books">
-  <div class="kick rv" data-en="The Library">المكتبة</div>
-  <h2 class="rv" data-en="Books">الكتب</h2>
-  <p class="sub rv" data-en="The Qa'idah and Tajweed series — fully prepared and typeset in Uthmani script, high-quality PDF for print and screen.">سلسلة القاعدة والتجويد — إعداد وتنسيق كامل بالرسم العثماني، PDF عالي الجودة يصلح للطباعة والشاشة.</p>
-  <div class="fbar rv">
-    <div class="fchips">
-      <button class="fchip on" data-f="all" data-en="All">الكل</button>
-      <button class="fchip" data-f="l1" data-en="Level 1">المستوى الأول</button>
-      <button class="fchip" data-f="l2" data-en="Level 2">المستوى الثاني</button>
-      <button class="fchip" data-f="stories" data-en="Stories">قصص</button>
-    </div>
-    <input class="fsearch" id="bookSearch" type="search" placeholder="ابحث في المكتبة…" data-en-ph="Search the library…" aria-label="بحث في المكتبة">
-  </div>
-  <div class="grid">
-    <div class="card rv" data-f="l1">
-      <div class="tag" data-en="Level 1">المستوى الأول</div>
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/><path d="M9 7.5h7M9 11h5"/></svg></div>
-      <h3 data-en="Al-Qa'idah — Level 1">القاعدة — المستوى الأول</h3>
-      <p style="margin-bottom:0" data-en="Foundations of Arabic reading with letters and vowels, mus'haf-style typesetting and structured drills for every lesson.">تأسيس القراءة العربية بالحروف والحركات، بتنسيق المصحف وتدريبات محكمة لكل درس.</p>
-    </div>
-    <div class="card rv" data-f="l2">
-      <div class="tag" data-en="Level 2">المستوى الثاني</div>
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/><path d="M13 7l-3 5h4l-3 5"/></svg></div>
-      <h3 data-en="Tajweed Rules — Level 2">قواعد التجويد — المستوى الثاني</h3>
-      <p style="margin-bottom:0" data-en="Noon and meem sakinah and madd rules in Uthmani script, with applied drills for every rule.">أحكام النون والميم الساكنة والمدود بالرسم العثماني، مع تدريبات تطبيقية لكل حكم.</p>
-    </div>
-    <div class="card rv" data-f="stories">
-      <div class="tag" data-en="Stories">قصص</div>
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.8 5.3.6-3.9 3.6 1 5.2-4.6-2.6-4.6 2.6 1-5.2L4.5 8.4l5.3-.6z"/></svg></div>
-      <h3 data-en="Juz 'Amma Stories in Pictures">قصص جزء عمّ بالصور</h3>
-      <p data-en="Story slide-shows for every surah of Juz 'Amma for my young students, in a cinematic style that fixes the meaning.">عروض قصصية لكل سورة من جزء عمّ لطلابي الصغار، بأسلوب سينمائي يثبّت المعنى.</p>
-      <a class="lnk" href="https://drive.google.com/drive/folders/15rZjpaDYztxIvGhYcGyDOOHEfKONxP4g?usp=sharing" data-en="Browse the Stories →">تصفح القصص ←</a>
-    </div>
-  </div>
-</section>
 
 <div class="band" id="games">
   <div class="stars"></div>
@@ -384,7 +407,7 @@ nav ul a:not(.cta):hover::after{transform:scaleX(1)}
 </section>
 
 <section id="booking">
-  <img class="hp rv" src="yusuf-booking.jpg" alt="الأستاذ يوسف الطاهر" loading="lazy" decoding="async">
+  <img class="hp rv" src="booking-new.jpg" alt="الأستاذ يوسف الطاهر" loading="lazy" decoding="async">
   <div class="kick rv" data-en="Start Now">ابدأ الآن</div>
   <h2 class="rv" data-en='Book Your <span class="g">Free Trial</span> Class'>احجز <span class="g">حصتك التجريبية</span> المجانية</h2>
   <p class="sub rv" data-en="Fill in the details and my reply will reach you on WhatsApp directly — I answer personally, as soon as I can, God willing.">املأ البيانات وسيصلك ردّي على واتساب مباشرة — أرد بنفسي في أقرب وقت بإذن الله.</p>

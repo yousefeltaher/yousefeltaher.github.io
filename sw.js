@@ -1,4 +1,4 @@
-var CACHE='yet-v2';
+var CACHE='yet-v3';
 var ASSETS=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','yusuf-hero-v2.jpg','yusuf-hero-v2@2x.jpg','yusuf-about-v2.jpg','yusuf-about-v2@2x.jpg','yusuf-play.jpg','yusuf-booking.jpg','og-image.jpg','fonts/kufi-900.woff2','fonts/kufi-400.woff2','fonts/amiri-quran.woff2','fonts/amiri-quran-bold.woff2'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
